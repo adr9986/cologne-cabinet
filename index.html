@@ -17,56 +17,53 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
 /* ---------- lobby ---------- */
-#lobby{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px;
-  background:radial-gradient(ellipse at 50% 0,#4a2f1a 0,#1a110a 55%,#0c0805 100%);transition:transform 1.2s cubic-bezier(.6,0,.3,1),opacity 1s .2s}
-#lobby.enter{transform:scale(3.2);opacity:0;pointer-events:none}
-#lobby h1{font-size:clamp(38px,7vw,76px);line-height:1.05;margin:10px 0 8px}
-#lobby p{color:var(--mute);margin:0 0 36px}
-.doors{display:flex;gap:clamp(20px,6vw,70px);justify-content:center;flex-wrap:wrap}
-.door{background:none;border:0;padding:0;width:min(42vw,220px)}
-.frame{position:relative;aspect-ratio:10/17;border:10px solid #2a1a0e;border-radius:110px 110px 6px 6px;overflow:hidden;perspective:900px;
-  background:radial-gradient(circle at 50% 60%,#ffcf7a 0,#b86a1c 45%,#3a1d08 100%);box-shadow:0 30px 60px #000a,inset 0 0 0 2px var(--line)}
-.leaf{position:absolute;top:0;bottom:0;width:50%;transition:transform 1s cubic-bezier(.6,0,.3,1);
-  background:repeating-linear-gradient(90deg,#4b2e19 0 14px,#432814 14px 28px);box-shadow:inset 0 0 0 6px #2f1c0f,inset 0 0 0 8px #6b4728}
-.leaf.l{left:0;transform-origin:left}.leaf.r{right:0;transform-origin:right}
-.leaf::after{content:"";position:absolute;top:52%;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px #ffd98a}
-.leaf.l::after{right:8px}.leaf.r::after{left:8px}
-.door.open .leaf.l{transform:rotateY(-108deg)}.door.open .leaf.r{transform:rotateY(108deg)}
-.door:hover .leaf.l,.door:focus-visible .leaf.l{transform:rotateY(-14deg)}.door:hover .leaf.r,.door:focus-visible .leaf.r{transform:rotateY(14deg)}
-.door.open:hover .leaf.l{transform:rotateY(-108deg)}.door.open:hover .leaf.r{transform:rotateY(108deg)}
-.plate{display:block;margin-top:16px;font:700 26px "Playfair Display",serif}
-.sub{display:block;color:var(--mute);font-size:13px}
-.door.locked .frame{filter:saturate(.4) brightness(.7)}
-.door.shake{animation:shake .4s}
+#lobby{position:fixed;inset:0;background:#070504;z-index:5;overflow:hidden;transition:opacity .7s}
+#lobby.gone{opacity:0;pointer-events:none}
+.lstage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.78svh);aspect-ratio:16/9;container-type:size}
+.lstage>img,.lstage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#walk{opacity:0;pointer-events:none}
+#lobby.playing #walk{opacity:1}
+.ltitle,.hot,.lbtns{transition:opacity .35s}
+#lobby.playing .hot,#lobby.playing .ltitle,#lobby.playing .lbtns{opacity:0;pointer-events:none}
+.ltitle{position:absolute;top:max(14px,3svh);left:0;right:0;text-align:center;padding:0 16px;text-shadow:0 2px 12px #000}
+.ltitle h1{font-size:clamp(24px,3.6vw,46px);line-height:1.1;margin-top:4px}
+.hot{position:absolute;top:17%;height:69%;background:none;border:0;padding:0;border-radius:50% 50% 0 0/24% 24% 0 0;transition:box-shadow .3s,background .3s}
+.hot.a{left:23.6%;width:20.4%}.hot.c{left:56.2%;width:19.6%}
+.hot:hover,.hot:focus-visible{background:radial-gradient(ellipse at 50% 60%,#ffcf7a2e,transparent 70%);box-shadow:0 0 5cqw #ffb85a40}
+.plate{position:absolute;left:50%;top:103%;transform:translateX(-50%);white-space:nowrap;text-align:center;font:700 max(15px,2cqw) "Playfair Display",serif;text-shadow:0 2px 8px #000}
+.plate small{display:block;font:500 max(10px,.95cqw) Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+.hot.c .plate{color:#b9a78e}
+.hot.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lbtns{display:none;position:absolute;left:0;right:0;bottom:max(24px,7svh);justify-content:center;gap:10px;padding:0 16px;flex-wrap:wrap}
+@media(max-aspect-ratio:4/3){.lstage{width:182vw}.lbtns{display:flex}.ltitle{top:max(40px,12svh)}}
 
 /* ---------- room ---------- */
 #app{display:none}
-#app.on{display:block;animation:fade 1s both}
+#app.on{display:block;animation:fade .8s both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-#room{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
-  background:radial-gradient(ellipse 70% 55% at 50% 30%,#ffb85a33 0,transparent 70%),repeating-linear-gradient(90deg,#3a2415 0 120px,#33200f 120px 124px,#3d2616 124px 240px,#2e1c0e 240px 244px)}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
-.pill{background:#0006;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:42px;font-size:14px;text-decoration:none;color:var(--ink)}
+#room{position:relative;background:#070504}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:2;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{background:#000a;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:42px;font-size:14px;text-decoration:none;color:var(--ink);backdrop-filter:blur(6px)}
 .pill:hover{border-color:var(--gold)}
-.title{text-align:center;padding:84px 20px 10px}
-.title h2{font-size:clamp(30px,5vw,52px)}
-.title p{color:var(--mute);margin:6px 0 0}
-.shelf{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2.4vw,30px);padding:30px 16px 0;flex-wrap:wrap;max-width:1000px;margin:0 auto;width:100%}
-.b{background:none;border:0;padding:0;width:clamp(92px,13vw,128px);text-align:center;animation:drop .7s both;transition:transform .3s}
+.pan{overflow-x:auto;display:flex;justify-content:safe center;scrollbar-width:none}
+.pan::-webkit-scrollbar{display:none}
+.rstage{position:relative;flex:none;width:min(100vw,177.78svh);aspect-ratio:16/9;container-type:size}
+@media(max-aspect-ratio:4/3){.rstage{width:auto;height:62svh}}
+.rstage>img,.rstage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shelf{position:absolute;left:7%;right:7%;bottom:51.2%;height:27%;display:flex;justify-content:space-around;align-items:flex-end}
+.b{position:relative;height:100%;aspect-ratio:2/3;background:none;border:0;padding:0;animation:drop .7s both;transition:transform .3s;transform-origin:bottom}
 .b:nth-child(2){animation-delay:.08s}.b:nth-child(3){animation-delay:.16s}.b:nth-child(4){animation-delay:.24s}.b:nth-child(5){animation-delay:.32s}.b:nth-child(6){animation-delay:.4s}
-@keyframes drop{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
-.b:hover,.b:focus-visible{transform:translateY(-12px) scale(1.06)}
-.b svg,.b img{width:100%;height:150px;object-fit:contain;filter:drop-shadow(0 14px 12px #0009)}
-.b span{display:block;font-size:12.5px;line-height:1.25;margin-top:6px;color:var(--ink);min-height:32px}
-.board{height:16px;background:linear-gradient(#7a5230,#4a2f1a);box-shadow:0 12px 24px #000a;max-width:1040px;width:calc(100% - 20px);margin:0 auto;border-radius:3px}
-.counter{position:relative;margin-top:104px;background:linear-gradient(#5b3a20,#2a180c 30%,#1a0f07);border-top:5px solid #8a5f36;padding:0 20px 26px;display:flex;justify-content:center;gap:clamp(24px,8vw,110px);align-items:flex-end}
-.counter svg{height:150px;margin-top:-104px;overflow:visible}
-.smoke path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0;animation:smoke 5s infinite ease-out}
-.smoke path:nth-child(2){animation-delay:1.7s}.smoke path:nth-child(3){animation-delay:3.2s}
-@keyframes smoke{0%{opacity:0;transform:translateY(0) scale(1)}25%{opacity:.35}100%{opacity:0;transform:translateY(-70px) scale(1.5)}}
-.hint{text-align:center;color:var(--mute);font-size:13px;background:#1a0f07;margin:0;padding:0 20px 22px}
-
+@keyframes drop{from{opacity:0;transform:translateY(-18%)}to{opacity:1;transform:none}}
+.b:hover,.b:focus-visible{transform:scale(1.12)}
+.art{display:block}
+.b .art{height:100%}
+.b svg,.b img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 .5cqw .45cqw #000c) brightness(.94) sepia(.12)}
+.b .n{position:absolute;top:104%;left:50%;transform:translateX(-50%);width:170%;text-align:center;font-size:max(9px,1cqw);line-height:1.15;color:#f6ead6;text-shadow:0 1px 3px #000,0 0 8px #000}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:0;padding:14px 20px 22px}
+.hint b{display:none;font-weight:500}
+@media(max-aspect-ratio:4/3){.hint b{display:inline}}
 .art{display:block}
 /* ---------- sections ---------- */
 section.s{padding:64px 0;border-top:1px solid #2a1a0e}
@@ -146,21 +143,14 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
 <body>
 
 <div id="lobby">
-  <div>
-    <div class="eyebrow">Private collection</div>
-    <h1>The Gentlemen's Cabinet</h1>
-    <p>Two men. Two cabinets. Choose a door.</p>
-    <div class="doors">
-      <button class="door" id="doorAlec" aria-label="Enter Alec's cabinet">
-        <div class="frame"><div class="leaf l"></div><div class="leaf r"></div></div>
-        <span class="plate">Alec</span><span class="sub">6 fragrances</span>
-      </button>
-      <button class="door locked" id="doorClint" aria-label="Clint's cabinet, coming soon">
-        <div class="frame"><div class="leaf l"></div><div class="leaf r"></div></div>
-        <span class="plate">Clint</span><span class="sub">Collection arriving soon</span>
-      </button>
-    </div>
+  <div class="lstage">
+    <img src="lobby.jpg" alt="A dim hallway with two arched walnut doors">
+    <video id="walk" src="walkin.mp4" muted playsinline preload="auto"></video>
+    <button class="hot a" id="doorAlec" aria-label="Enter Alec's cabinet"><span class="plate">Alec<small>6 FRAGRANCES</small></span></button>
+    <button class="hot c" id="doorClint" aria-label="Clint's cabinet, coming soon"><span class="plate">Clint<small>ARRIVING SOON</small></span></button>
   </div>
+  <div class="ltitle"><div class="eyebrow">Private collection</div><h1>The Gentlemen's Cabinet</h1></div>
+  <div class="lbtns"><button class="pill" id="btnAlec">Enter Alec's cabinet</button><button class="pill" id="btnClint">Clint · soon</button></div>
 </div>
 
 <div id="app">
@@ -169,27 +159,12 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
       <button class="pill" id="back">← The doors</button>
       <a class="pill" href="#valet">What should I wear?</a>
     </div>
-    <div class="title"><div class="eyebrow">Alec's cabinet</div><h2>Pick up a bottle</h2><p>Six fragrances: five bottles and a pair of sample vials.</p></div>
-    <div class="shelf" id="shelf"></div>
-    <div class="board"></div>
-    <div class="counter" aria-hidden="true">
-      <!-- whiskey decanter + glass -->
-      <svg viewBox="0 0 200 150">
-        <rect x="32" y="8" width="26" height="22" rx="4" fill="#d9c9a8"/><rect x="38" y="28" width="14" height="18" fill="#cbb991" opacity=".8"/>
-        <path d="M20 60 Q20 46 38 46 H52 Q70 46 70 60 V132 Q70 142 60 142 H30 Q20 142 20 132Z" fill="#ffffff22" stroke="#ffffff55" stroke-width="2"/>
-        <path d="M22 84 H68 V132 Q68 140 60 140 H30 Q22 140 22 132Z" fill="#b5651d"/><path d="M22 84 H68 V92 H22Z" fill="#d98a3a"/>
-        <path d="M112 86 H168 L162 140 Q161 144 156 144 H124 Q119 144 118 140Z" fill="#ffffff1f" stroke="#ffffff55" stroke-width="2"/>
-        <path d="M116 116 H164 L161 140 Q160 142 156 142 H124 Q120 142 119 140Z" fill="#c0732a"/>
-        <rect x="128" y="104" width="16" height="16" rx="3" fill="#ffffff66" transform="rotate(-12 136 112)"/><rect x="144" y="108" width="14" height="14" rx="3" fill="#ffffff4d" transform="rotate(14 151 115)"/>
-      </svg>
-      <!-- cigar in ashtray -->
-      <svg viewBox="0 0 200 150">
-        <g class="smoke"><path d="M150 96 q-10 -14 0 -26 q10 -12 0 -24"/><path d="M150 96 q8 -12 -2 -24 q-8 -10 2 -22"/><path d="M150 96 q-6 -10 2 -20 q8 -12 -2 -26"/></g>
-        <ellipse cx="96" cy="130" rx="74" ry="14" fill="#15100c" stroke="#6b5a44" stroke-width="3"/><ellipse cx="96" cy="126" rx="56" ry="8" fill="#0b0806"/>
-        <g transform="rotate(-10 96 110)"><rect x="34" y="102" width="112" height="15" rx="7" fill="#6b3f1f"/><rect x="62" y="102" width="12" height="15" fill="#d8ae5e"/><rect x="138" y="102" width="12" height="15" rx="6" fill="#cfcfcf"/><rect x="146" y="104" width="5" height="11" rx="3" fill="#ff7a2a"/></g>
-      </svg>
-    </div>
-    <p class="hint">Tap any bottle for its notes, numbers and best nights.</p>
+    <div class="pan"><div class="rstage">
+      <img src="room.jpg" alt="A walnut-panelled room with a lit shelf, a whiskey decanter and a cigar">
+      <video id="amb" src="room.mp4" poster="room.jpg" muted loop playsinline preload="none"></video>
+      <div class="shelf" id="shelf"></div>
+    </div></div>
+    <p class="hint">Alec's cabinet · tap a bottle for its notes, numbers and best nights.<b> Swipe along the shelf.</b></p>
   </div>
 
   <section class="s" id="valet"><div class="wrap">
@@ -225,7 +200,7 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
 
 <script>
 /* ================= DATA (edit here) =================
-   To use a real photo, add images/<id>.png (e.g. images/chanel.png) and it replaces the drawing. */
+   To use a real photo, add bottle-<id>.png next to this file (e.g. bottle-chanel.png, transparent background) and it replaces the drawing. */
 const B=[
  {id:"chanel",short:"Chanel",name:"Bleu de Chanel Parfum",house:"Chanel",stock:"1 bottle",color:"#5d86d6",glass:["#22335c","#0a1022"],shape:"square",
   top:["Lemon zest","Bergamot","Mint","Artemisia"],heart:["Lavender","Geranium","Pineapple","Green notes"],base:["Sandalwood","Cedar","Tonka bean","Amber woods"],
@@ -282,7 +257,7 @@ function bottle(b){
   return `<svg viewBox="0 0 100 150" role="img" aria-label="${b.name} illustration">${g}${body}</svg>`;
 }
 // drawing by default; a photo at images/<id>.png replaces it if present
-function art(b){return `<span class="art">${bottle(b)}<img src="images/${b.id}.png" alt="${b.name}" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></span>`}
+function art(b){return `<span class="art">${bottle(b)}<img src="bottle-${b.id}.png" alt="${b.name}" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></span>`}
 function radar(series){
   const L=Object.keys(TRAITS),n=L.length,c=160,R=105,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+Math.cos(a)*R*v/10,c+Math.sin(a)*R*v/10]};
   let s=`<svg class="radar" viewBox="0 0 320 320">`;
@@ -294,16 +269,19 @@ function radar(series){
 const fmtH=h=>h===24?"midnight":h===12?"noon":(h%12)+(h<12?" AM":" PM");
 
 /* shelf */
-B.forEach((b,i)=>{const n=el(`<button class="b" aria-label="Open ${b.name}">${art(b)}<span>${b.name}</span></button>`);n.onclick=()=>open(i);$("#shelf").append(n)});
+B.forEach((b,i)=>{const n=el(`<button class="b" aria-label="Open ${b.name}">${art(b)}<span class="n">${b.name}</span></button>`);n.onclick=()=>open(i);$("#shelf").append(n)});
 
 /* doors */
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)};
-$("#doorAlec").onclick=e=>{const d=e.currentTarget;d.classList.add("open");
-  const r=d.querySelector(".frame").getBoundingClientRect(),L=$("#lobby");L.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2}px`;
-  setTimeout(()=>L.classList.add("enter"),650);
-  setTimeout(()=>{L.style.display="none";$("#app").classList.add("on");scrollTo(0,0)},1700)};
-$("#doorClint").onclick=e=>{const d=e.currentTarget;d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");toast("Clint's cabinet is still being stocked.")};
-$("#back").onclick=()=>{const L=$("#lobby");$("#app").classList.remove("on");L.style.display="";$("#doorAlec").classList.remove("open");requestAnimationFrame(()=>L.classList.remove("enter"));scrollTo(0,0)};
+const walk=$("#walk"),amb=$("#amb"),L=$("#lobby"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let entering=0;
+function enter(){clearTimeout(entering);entering=0;$("#app").classList.add("on");L.classList.add("gone");scrollTo(0,0);
+  const p=$(".pan");p.scrollLeft=(p.scrollWidth-p.clientWidth)/2;if(!still)amb.play().catch(()=>{})}
+function goAlec(){if(entering)return;if(still||walk.error)return enter();
+  L.classList.add("playing");walk.currentTime=0;entering=setTimeout(enter,7000);walk.onended=enter;walk.play().catch(enter)}
+function noClint(e){const d=$("#doorClint");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");toast("Clint's cabinet is still being stocked.")}
+$("#doorAlec").onclick=$("#btnAlec").onclick=goAlec;$("#doorClint").onclick=$("#btnClint").onclick=noClint;
+$("#back").onclick=()=>{$("#app").classList.remove("on");L.classList.remove("gone","playing");walk.pause();amb.pause();scrollTo(0,0)};
 
 /* detail sheet */
 let cur=0;
