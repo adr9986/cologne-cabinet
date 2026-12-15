@@ -22,6 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lstage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.78svh);aspect-ratio:16/9;container-type:size}
 .lstage>img,.lstage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #walk{opacity:0;pointer-events:none}
+#walk.flip{transform:scaleX(-1)}
 #lobby.playing #walk{opacity:1}
 .ltitle,.hot,.lbtns{transition:opacity .35s}
 #lobby.playing .hot,#lobby.playing .ltitle,#lobby.playing .lbtns{opacity:0;pointer-events:none}
@@ -32,7 +33,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hot:hover,.hot:focus-visible{background:radial-gradient(ellipse at 50% 60%,#ffcf7a2e,transparent 70%);box-shadow:0 0 5cqw #ffb85a40}
 .plate{position:absolute;left:50%;top:103%;transform:translateX(-50%);white-space:nowrap;text-align:center;font:700 max(15px,2cqw) "Playfair Display",serif;text-shadow:0 2px 8px #000}
 .plate small{display:block;font:500 max(10px,.95cqw) Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
-.hot.c .plate{color:#b9a78e}
 .hot.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .lbtns{display:none;position:absolute;left:0;right:0;bottom:max(24px,7svh);justify-content:center;gap:10px;padding:0 16px;flex-wrap:wrap}
@@ -51,12 +51,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pan::-webkit-scrollbar{display:none}
 .rstage{position:relative;flex:none;width:min(100vw,177.78svh);aspect-ratio:16/9;container-type:size}
 @media(max-aspect-ratio:4/3){.rstage{width:auto;height:62svh}}
-.rstage>img,.rstage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shelf{position:absolute;left:7%;right:7%;bottom:51.2%;height:27%;display:flex;justify-content:space-around;align-items:flex-end}
+.rstage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.smoke{position:absolute;width:17.2%;aspect-ratio:220/286;mix-blend-mode:screen;pointer-events:none}
+.shelf{position:absolute;display:flex;justify-content:space-around;align-items:flex-end}
 .b{position:relative;height:100%;aspect-ratio:2/3;background:none;border:0;padding:0;animation:drop .7s both;transition:transform .3s;transform-origin:bottom}
 .b:nth-child(2){animation-delay:.08s}.b:nth-child(3){animation-delay:.16s}.b:nth-child(4){animation-delay:.24s}.b:nth-child(5){animation-delay:.32s}.b:nth-child(6){animation-delay:.4s}
 @keyframes drop{from{opacity:0;transform:translateY(-18%)}to{opacity:1;transform:none}}
-.b:hover,.b:focus-visible{transform:scale(1.12)}
+.b:hover,.b:focus-visible{transform:scale(1.14);z-index:2;outline:none}
+.b svg,.b img{transition:filter .3s}
+.b:hover svg,.b:hover img,.b:focus-visible svg,.b:focus-visible img{filter:drop-shadow(0 0 1.1cqw #ffc86acc) drop-shadow(0 .5cqw .45cqw #000c) brightness(1.18)}
+.b:hover .n,.b:focus-visible .n{color:#ffd98a}
 .art{display:block}
 .b .art{height:100%}
 .b svg,.b img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 .5cqw .45cqw #000c) brightness(.94) sepia(.12)}
@@ -92,10 +96,10 @@ input[type=range]{accent-color:var(--gold);height:48px}
 .radar{width:100%;height:auto;display:block}
 .radar text{fill:var(--mute);font:11px Inter,sans-serif}
 .tl{display:grid;gap:9px}
-.tl div{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-size:13px}
+.tl div{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;font-size:13px}
 .track{position:relative;height:14px;background:#2f1e10;border-radius:9px}
 .track i{position:absolute;top:0;bottom:0;border-radius:9px}
-.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin:4px 0 0 96px}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin:4px 0 0 128px}
 .awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .awards div{background:var(--card);border:1px solid #2f1e10;border-radius:12px;padding:12px 14px}
 .awards small{display:block;color:var(--mute);font-size:12px}
@@ -134,6 +138,8 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
 .kv h3{font-size:14px;font-family:Inter,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;font-weight:600}
 .kv p{margin:0}
 .mini{display:grid;grid-template-columns:70px 1fr 24px;gap:8px;align-items:center;font-size:13px;margin-bottom:5px}
+.mini.wide{grid-template-columns:118px 1fr 24px}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--gold);padding:8px 12px;background:#0003;border-radius:0 10px 10px 0;max-width:70ch;margin:0 0 20px}
 .nav{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--gold);color:#201405;font-weight:600;padding:12px 20px;border-radius:999px;transition:transform .35s;z-index:20}
 #toast.on{transform:translate(-50%,0)}
@@ -147,10 +153,10 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
     <img src="lobby.jpg" alt="A dim hallway with two arched walnut doors">
     <video id="walk" src="walkin.mp4" muted playsinline preload="auto"></video>
     <button class="hot a" id="doorAlec" aria-label="Enter Alec's cabinet"><span class="plate">Alec<small>6 FRAGRANCES</small></span></button>
-    <button class="hot c" id="doorClint" aria-label="Clint's cabinet, coming soon"><span class="plate">Clint<small>ARRIVING SOON</small></span></button>
+    <button class="hot c" id="doorClint" aria-label="Enter Clint's cabinet"><span class="plate">Clint<small>19 FRAGRANCES</small></span></button>
   </div>
   <div class="ltitle"><div class="eyebrow">Private collection</div><h1>The Gentlemen's Cabinet</h1></div>
-  <div class="lbtns"><button class="pill" id="btnAlec">Enter Alec's cabinet</button><button class="pill" id="btnClint">Clint · soon</button></div>
+  <div class="lbtns"><button class="pill" id="btnAlec">Enter Alec's cabinet</button><button class="pill" id="btnClint">Enter Clint's cabinet</button></div>
 </div>
 
 <div id="app">
@@ -160,16 +166,17 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
       <a class="pill" href="#valet">What should I wear?</a>
     </div>
     <div class="pan"><div class="rstage">
-      <img src="room.jpg" alt="A walnut-panelled room with a lit shelf, a whiskey decanter and a cigar">
-      <video id="amb" src="room.mp4" poster="room.jpg" muted loop playsinline preload="none"></video>
-      <div class="shelf" id="shelf"></div>
+      <img id="roomimg" src="room.jpg" alt="A walnut-panelled room with lit shelves, a whiskey decanter and a cigar">
+      <video id="amb" class="smoke" src="smoke.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div id="shelves"></div>
     </div></div>
-    <p class="hint">Alec's cabinet · tap a bottle for its notes, numbers and best nights.<b> Swipe along the shelf.</b></p>
+    <p class="hint"><span class="oname">Alec</span>'s cabinet · tap a bottle for its notes, numbers and best nights.<b> Swipe along the shelf.</b></p>
   </div>
 
   <section class="s" id="valet"><div class="wrap">
     <div class="eyebrow">The valet</div><h2>What should I wear?</h2>
-    <p>Tell the valet where you're going. He'll rank the cabinet for the occasion, the weather and the hour.</p>
+    <p>Tell the valet where you're going. He'll rank <span class="oname">Alec</span>'s cabinet for the occasion, the weather and the hour.</p>
+    <p id="scorenote" class="note" hidden></p>
     <div class="controls">
       <label>Occasion<select id="occ"></select></label>
       <label><span>Temperature: <b id="tv" style="color:var(--ink)"></b></span><input id="temp" type="range" min="30" max="105" value="72" aria-label="Temperature in Fahrenheit"></label>
@@ -201,7 +208,7 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
 <script>
 /* ================= DATA (edit here) =================
    To use a real photo, add bottle-<id>.png next to this file (e.g. bottle-chanel.png, transparent background) and it replaces the drawing. */
-const B=[
+const ALEC=[
  {id:"chanel",short:"Chanel",name:"Bleu de Chanel Parfum",house:"Chanel",stock:"1 bottle",color:"#5d86d6",glass:["#22335c","#0a1022"],shape:"square",
   top:["Lemon zest","Bergamot","Mint","Artemisia"],heart:["Lavender","Geranium","Pineapple","Green notes"],base:["Sandalwood","Cedar","Tonka bean","Amber woods"],
   profile:"Woody, fresh, masculine, sophisticated",vibe:"Wealthy gentleman. CEO. Quiet luxury.",
@@ -240,36 +247,132 @@ const SEASON={Spring:[10,9,6,10,10,8],Summer:[8,6,2,10,10,4],Fall:[10,10,10,8,6,
 const TEMP=[[8,9,10,5,3,10],[9,10,10,7,5,10],[10,10,8,9,8,9],[9,7,4,10,10,6],[7,4,2,10,10,3],[5,2,1,9,10,2]]; // <40, 40-55, 55-70, 70-85, 85-100, 100+
 const TOD={Morning:[9,5,3,10,10,4],Afternoon:[10,7,4,10,10,6],Evening:[10,10,10,8,5,10],"Late night":[8,10,10,6,3,10]};
 const AWARDS=[["Best overall",0],["Most sophisticated",0],["Best business",0],["Best fine dining",0],["Best upscale social",1],["Best rooftop lounge",1],["Most romantic",2],["Most seductive",2],["Best winter",2],["Best nightlife",5],["Most mysterious",5],["Best golf",3],["Best country club",3],["Best daytime luxury",3],["Best business casual",3],["Best gym",4],["Best sporty",4],["Best casual summer",4]];
+
+/* ---------- Clint's cabinet ----------
+   like = how close the bottle sits to Alec's six (c Chanel, y YSL, a Armani, z Canéza, s Zara, v Valentino); scores are blended from those.
+   tx = trait overrides. tent = edition still to confirm. Photo: bottle-clint-<id>.png next to this file. */
+const CLINT=[
+ {id:"versace",short:"Eau Fraîche",name:"Versace Man Eau Fraîche",house:"Versace",color:"#7fd3e6",glass:["#bfe6f2","#5aa7c4"],shape:"square",
+  top:["Lemon","Bergamot","Carambola","Rosewood"],heart:["Cedar leaf","Tarragon","Sage"],base:["Musk","Amber","Sycamore wood"],
+  profile:"Fresh, citrus, aquatic, woody",vibe:"Mediterranean, easy, clean.",wear:"Linen shirt, shorts, sunglasses",hours:[7,19],lon:[4,6],proj:5,projWord:"Moderate",sprays:"3–5",like:{z:.6,s:.4}},
+ {id:"prada",short:"Luna Rossa Ocean",name:"Luna Rossa Ocean",house:"Prada",color:"#4f7de0",glass:["#1b2f6b","#0a1230"],shape:"tall",
+  top:["Bergamot","Pink pepper"],heart:["Iris","Sage","Lavender"],base:["Vetiver","Tonka bean","Musk"],
+  profile:"Fresh, spicy, clean, modern",vibe:"Sleek, athletic, sharp.",wear:"Fitted tee, bomber jacket, clean sneakers",hours:[8,23],lon:[6,8],proj:6,projWord:"Moderate",sprays:"3–4",like:{c:.5,z:.5}},
+ {id:"hermes",short:"Terre d'Hermès",name:"Terre d'Hermès",house:"Hermès",color:"#e8862e",glass:["#f0a04a","#b55a14"],shape:"square",tent:1,
+  top:["Orange","Grapefruit"],heart:["Pepper","Pelargonium","Flint"],base:["Vetiver","Cedar","Patchouli","Benzoin"],
+  profile:"Earthy, citrus, woody, mineral",vibe:"Grounded, mature, assured.",wear:"Oxford shirt, chinos, leather belt",hours:[8,22],lon:[7,9],proj:7,projWord:"Strong",sprays:"2–4",like:{c:.8,z:.2},tx:{Woodiness:10,Spiciness:6,Freshness:7}},
+ {id:"myslf",short:"MYSLF",name:"MYSLF Eau de Parfum",house:"Yves Saint Laurent",color:"#b9b9c6",glass:["#2b2b30","#050506"],shape:"tall",
+  top:["Calabrian bergamot","Bergamot leaf"],heart:["Orange blossom absolute"],base:["Ambrofix","Woods","Patchouli"],
+  profile:"Floral, fresh, woody, clean",vibe:"Modern, polished, confident.",wear:"Black tee, tailored trousers, Chelsea boots",hours:[9,24],lon:[7,9],proj:7,projWord:"Strong",sprays:"2–4",like:{y:.6,c:.2,z:.2}},
+ {...ALEC[2],id:"swy",short:"SWY Intensely",like:{a:1}},
+ {...ALEC[4],id:"seoul",short:"Zara Seoul",stock:"1 bottle",like:{s:1}},
+ {id:"lightblue",short:"Light Blue",name:"Light Blue Pour Homme",house:"Dolce & Gabbana",color:"#9fd8ff",glass:["#d6eefc","#7db9e0"],shape:"flat",
+  top:["Sicilian mandarin","Juniper","Grapefruit","Bergamot"],heart:["Rosemary","Rosewood","Pepper"],base:["Musk","Oakmoss","Incense"],
+  profile:"Citrus, fresh, aromatic, light",vibe:"Summer on the coast.",wear:"White linen, swim shorts, espadrilles",hours:[7,18],lon:[4,6],proj:5,projWord:"Moderate",sprays:"3–5",like:{s:.6,z:.4}},
+ {id:"teastorm",short:"Tea Storm",name:"Tea Storm",house:"Louis Vuitton",color:"#bfe0b0",glass:["#e8f2dc","#a9c79a"],shape:"square",
+  top:["Lemongrass"],heart:["Magnolia","Centifolia rose"],base:["Tea accord"],
+  profile:"Green, tea, floral, serene",vibe:"Quiet luxury, calm, refined.",wear:"Cream knit, tailored linen, loafers",hours:[8,20],lon:[6,9],proj:6,projWord:"Moderate",sprays:"2–4",like:{c:.4,z:.4,s:.2},tx:{Luxury:10,Sophistication:9,Freshness:9,Woodiness:4}},
+ {id:"phantom",short:"Phantom",name:"Phantom",house:"Paco Rabanne",color:"#c9ccd6",glass:["#d8dbe2","#7d828f"],shape:"round",
+  top:["Lemon","Lavender"],heart:["Apple","Smoke","Patchouli"],base:["Vanilla","Vetiver"],
+  profile:"Sweet, aromatic, creamy, playful",vibe:"Futuristic, fun, crowd-pleasing.",wear:"Graphic tee, overshirt, sneakers",hours:[12,24],lon:[6,8],proj:7,projWord:"Strong",sprays:"2–4",like:{y:.4,v:.3,z:.3}},
+ {id:"fierce",short:"Fierce",name:"Fierce Cologne",house:"Abercrombie & Fitch",color:"#8f97a6",glass:["#59606e","#1e222b"],shape:"square",
+  top:["Petitgrain","Cardamom","Lemon","Fir"],heart:["Rosemary","Jasmine","Rose"],base:["Vetiver","Musk","Oakmoss","Rosewood"],
+  profile:"Fresh, woody, musky, bold",vibe:"Preppy, athletic, nostalgic.",wear:"Henley, dark denim, boots",hours:[9,23],lon:[6,8],proj:7,projWord:"Strong",sprays:"2–3",like:{z:.5,c:.3,s:.2},tx:{Boldness:7}},
+ {id:"legend",short:"Legend",name:"Montblanc Legend",house:"Montblanc",color:"#aab2bd",glass:["#2c2f36","#0b0c0f"],shape:"flat",
+  top:["Bergamot","Lavender","Pineapple leaf","Verbena"],heart:["Red apple","Oakmoss","Geranium","Coumarin"],base:["Tonka bean","Sandalwood"],
+  profile:"Fresh, fruity, aromatic, smooth",vibe:"Easygoing, clean, reliable.",wear:"Button-down, jeans, clean sneakers",hours:[8,22],lon:[6,8],proj:6,projWord:"Moderate",sprays:"3–4",like:{z:.5,c:.4,s:.1}},
+ {id:"aqva",short:"Aqva Marine",name:"Aqva Pour Homme Marine",house:"Bvlgari",color:"#3fb6d8",glass:["#35a6cf","#145a86"],shape:"round",
+  top:["Neroli","Grapefruit"],heart:["Rosemary","Seaweed"],base:["White cedar"],
+  profile:"Aquatic, salty, citrus, clean",vibe:"Sea spray and sun.",wear:"Swim shorts, open shirt, deck shoes",hours:[7,18],lon:[4,6],proj:5,projWord:"Moderate",sprays:"3–5",like:{s:.6,z:.4}},
+ {id:"guilty",short:"Guilty Love Edition",name:"Gucci Guilty Love Edition Pour Homme",house:"Gucci",color:"#9fbab6",glass:["#7f9a98","#4a6462"],shape:"square",tent:1,
+  top:["Italian lemon","Pink pepper"],heart:["Orange blossom","Lavender","Neroli","Honey"],base:["Patchouli","Cedar"],
+  profile:"Citrus, floral, aromatic, bright",vibe:"Sleek, flirtatious, easy to wear.",wear:"Open shirt, slim trousers, loafers",hours:[9,23],lon:[6,8],proj:6,projWord:"Moderate",sprays:"2–4",like:{y:.4,z:.4,c:.2}},
+ {id:"y",short:"YSL Y",name:"Y Eau de Parfum",house:"Yves Saint Laurent",color:"#6f8fd8",glass:["#1a2038","#05060c"],shape:"tall",
+  top:["Apple","Ginger","Bergamot"],heart:["Sage","Juniper berries","Geranium"],base:["Amberwood","Tonka bean","Cedar","Vetiver"],
+  profile:"Fresh, fruity, aromatic, powerful",vibe:"Sharp, ambitious, gets noticed.",wear:"White tee, black jacket, dark jeans",hours:[9,24],lon:[8,10],proj:8,projWord:"Strong",sprays:"2–3",like:{c:.4,y:.3,z:.3}},
+ {id:"cobalt",short:"Bad Boy Cobalt",name:"Bad Boy Cobalt",house:"Carolina Herrera",color:"#5b86ff",glass:["#2a5bd8","#0b1a4a"],shape:"slim",
+  top:["Pink pepper","Lavender"],heart:["Geranium","Black plum"],base:["Truffle accord","Vetiver","Cedar"],
+  profile:"Fresh, woody, aromatic, electric",vibe:"Bold, energetic, night-out.",wear:"Leather jacket, black jeans, boots",hours:[12,24],lon:[7,9],proj:7,projWord:"Strong",sprays:"2–3",like:{v:.4,y:.3,c:.3}},
+ {id:"touch",short:"Burberry Touch",name:"Burberry Touch for Men",house:"Burberry",color:"#d9d2c4",glass:["#efe9dc","#b9b09c"],shape:"round",
+  top:["Violet leaf","Mandarin","Artemisia"],heart:["Nutmeg","White pepper","Cedar"],base:["Tonka bean","Vetiver","White musk"],
+  profile:"Soft, woody, spicy, clean",vibe:"Understated, warm, gentlemanly.",wear:"Knit sweater, trench coat, brogues",hours:[8,22],lon:[5,7],proj:4,projWord:"Light",sprays:"3–5",like:{c:.6,z:.2,y:.2},tx:{Boldness:4}},
+ {id:"lhomme",short:"L'Homme",name:"YSL L'Homme",house:"Yves Saint Laurent",color:"#e6e2d6",glass:["#f2efe6","#bdb7a6"],shape:"tall",
+  top:["Ginger","Bergamot","Lemon"],heart:["Spices","Violet leaf","Basil"],base:["Tonka bean","Vetiver","Cedar"],
+  profile:"Fresh, woody, spicy, refined",vibe:"Clean-cut, smart, effortless.",wear:"Crisp shirt, blazer, loafers",hours:[8,22],lon:[5,7],proj:5,projWord:"Moderate",sprays:"3–4",like:{c:.6,z:.4},tx:{Boldness:4}},
+ {id:"wanted",short:"Azzaro Wanted",name:"Azzaro Wanted",house:"Azzaro",color:"#d8c88a",glass:["#d9d4c4","#8e8770"],shape:"round",
+  top:["Lemon","Ginger","Lavender","Mint"],heart:["Cardamom","Juniper","Apple","Geranium"],base:["Tonka bean","Amberwood","Vetiver"],
+  profile:"Spicy, citrus, woody, lively",vibe:"Charming, daring, magnetic.",wear:"Open-collar shirt, chinos, a watch",hours:[10,24],lon:[6,8],proj:6,projWord:"Moderate",sprays:"2–4",like:{z:.4,y:.3,c:.3}},
+ {id:"exceptional",short:"Because You Are",name:"Exceptional Because You Are",house:"Exceptional Parfums",stock:"1 sample vial",color:"#a8d8e8",glass:["#f2c9a0","#c98a55"],shape:"vial",
+  top:["Bergamot","Cardamom","Violet"],heart:["Juniper berry","Ozone","Plum"],base:["Sandalwood","Musk"],
+  profile:"Fresh, ozonic, light, clean",vibe:"Casual, breezy, easy to like.",wear:"T-shirt, shorts, sneakers",hours:[7,19],lon:[3,5],proj:4,projWord:"Light",sprays:"3–5",like:{s:.5,z:.5}}
+];
 /* ==================================================== */
 
-const $=s=>document.querySelector(s), el=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
+const $=s=>document.querySelector(s), el=h=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
+const TR=Object.keys(TRAITS),OC=Object.keys(OCC),SE=Object.keys(SEASON),TD=Object.keys(TOD),KEY={c:0,y:1,a:2,z:3,s:4,v:5};
+ALEC.forEach((b,i)=>{b.uid="a-"+b.id;b.img=`bottle-${b.id}.png`;b.label=b.name;b.t=TR.map(k=>TRAITS[k][i]);b.o=OC.map(k=>OCC[k][i]);b.se=SE.map(k=>SEASON[k][i]);b.tp=TEMP.map(r=>r[i]);b.td=TD.map(k=>TOD[k][i])});
+const mix=(like,f)=>ALEC[0][f].map((_,j)=>Math.round(Object.entries(like).reduce((s,[k,w])=>s+w*ALEC[KEY[k]][f][j],0)));
+CLINT.forEach(b=>{b.uid="c-"+b.id;b.img=b.img||`bottle-clint-${b.id}.png`;b.label=b.short;b.stock=b.stock||"1 bottle";
+  for(const f of["t","o","se","tp","td"])b[f]=mix(b.like,f);
+  for(const k in b.tx||{})b.t[TR.indexOf(k)]=b.tx[k];
+  b.occ=b.o.map((v,i)=>[v,OC[i]]).sort((x,y)=>y[0]-x[0]).slice(0,6).map(x=>x[1]).join(", ");
+  const ss=SE.filter((_,i)=>b.se[i]>=8);b.seasons=ss.length===4?"Year-round":ss.join(", ")||"Any"});
+const OWN={
+ alec:{name:"Alec",list:ALEC,room:"room.jpg",smoke:[73.1,13.4],rows:[{n:6,bottom:51.2,h:27,side:7}],note:""},
+ clint:{name:"Clint",list:CLINT,room:"room-clint.jpg",smoke:[79.6,11.7],rows:[{n:7,bottom:76.5,h:12.6,side:9},{n:6,bottom:57.1,h:12.6,side:11},{n:6,bottom:36.7,h:12.6,side:11}],
+  note:"Clint's scores are estimates: each bottle is rated by how close it sits to the six in Alec's cabinet, so they can be tuned once he weighs in. Two are marked \"edition to confirm\": Terre d'Hermès and the Gucci Love Edition year."}};
+let O=OWN.alec,B=ALEC,cur=0,tod="Evening",showAll=false,on=new Set();
+
 function bottle(b){
-  const g=`<defs><linearGradient id="g-${b.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b.glass[0]}"/><stop offset="1" stop-color="${b.glass[1]}"/></linearGradient></defs>`;
-  const f=`fill="url(#g-${b.id})"`, cap='fill="#17120e" stroke="#d8ae5e" stroke-width="1.5"', shine='fill="#fff" opacity=".16"';
+  const g=`<defs><linearGradient id="g-${b.uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b.glass[0]}"/><stop offset="1" stop-color="${b.glass[1]}"/></linearGradient></defs>`;
+  const f=`fill="url(#g-${b.uid})"`, cap='fill="#17120e" stroke="#d8ae5e" stroke-width="1.5"', shine='fill="#fff" opacity=".16"';
   const body={
     square:`<rect x="38" y="16" width="24" height="28" rx="3" ${cap}/><rect x="20" y="44" width="60" height="98" rx="7" ${f}/><rect x="26" y="50" width="7" height="84" rx="3" ${shine}/>`,
     tall:`<rect x="40" y="8" width="20" height="26" rx="3" ${cap}/><rect x="29" y="34" width="42" height="108" rx="9" ${f}/><rect x="34" y="42" width="6" height="92" rx="3" ${shine}/>`,
     round:`<rect x="38" y="14" width="24" height="22" rx="4" ${cap}/><rect x="43" y="36" width="14" height="18" ${f}/><rect x="17" y="54" width="66" height="88" rx="30" ${f}/><rect x="25" y="72" width="7" height="52" rx="3" ${shine}/>`,
     flat:`<rect x="35" y="28" width="30" height="30" rx="4" ${cap}/><rect x="13" y="58" width="74" height="84" rx="12" ${f}/><rect x="20" y="66" width="7" height="68" rx="3" ${shine}/>`,
     slim:`<rect x="41" y="24" width="18" height="22" rx="3" ${cap}/><rect x="33" y="46" width="34" height="96" rx="5" ${f}/><rect x="37" y="52" width="5" height="84" rx="2" ${shine}/>`,
-    vials:`<rect x="28" y="44" width="14" height="16" rx="3" ${cap}/><rect x="28" y="60" width="14" height="82" rx="6" ${f}/><rect x="58" y="44" width="14" height="16" rx="3" ${cap}/><rect x="58" y="60" width="14" height="82" rx="6" ${f}/><rect x="31" y="66" width="3" height="68" rx="1" ${shine}/><rect x="61" y="66" width="3" height="68" rx="1" ${shine}/>`
+    vial:`<rect x="43" y="64" width="14" height="16" rx="3" ${cap}/><rect x="43" y="80" width="14" height="62" rx="6" ${f}/><rect x="46" y="86" width="3" height="50" rx="1" ${shine}/>`,
+    vials:`<rect x="28" y="44" width="14" height="16" rx="3" ${cap}/><rect x="28" y="60" width="14" height="82" rx="6" ${f}/><rect x="58" y="44" width="14" height="16" rx="3" ${cap}/><rect x="58" y="60" width="14" height="82" rx="6" ${f}/>`
   }[b.shape];
   return `<svg viewBox="0 0 100 150" role="img" aria-label="${b.name} illustration">${g}${body}</svg>`;
 }
-// drawing by default; a photo at images/<id>.png replaces it if present
-function art(b){return `<span class="art">${bottle(b)}<img src="bottle-${b.id}.png" alt="${b.name}" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></span>`}
+// drawing by default; the photo replaces it when the file exists
+function art(b){return `<span class="art">${bottle(b)}<img src="${b.img}" alt="${b.name}" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></span>`}
 function radar(series){
-  const L=Object.keys(TRAITS),n=L.length,c=160,R=105,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+Math.cos(a)*R*v/10,c+Math.sin(a)*R*v/10]};
+  const n=TR.length,c=160,R=105,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+Math.cos(a)*R*v/10,c+Math.sin(a)*R*v/10]};
   let s=`<svg class="radar" viewBox="0 0 320 320">`;
-  for(const r of[2.5,5,7.5,10])s+=`<polygon points="${L.map((_,i)=>pt(i,r).join()).join(" ")}" fill="none" stroke="#5a3d24" stroke-width="1"/>`;
-  L.forEach((l,i)=>{const[x,y]=pt(i,12.2);s+=`<line x1="${c}" y1="${c}" x2="${pt(i,10)[0]}" y2="${pt(i,10)[1]}" stroke="#3a2415"/><text x="${x}" y="${y+4}" text-anchor="middle">${l}</text>`});
-  for(const b of series){const i0=B.indexOf(b);s+=`<polygon points="${L.map((l,i)=>pt(i,TRAITS[l][i0]).join()).join(" ")}" fill="${b.color}33" stroke="${b.color}" stroke-width="2"/>`}
+  for(const r of[2.5,5,7.5,10])s+=`<polygon points="${TR.map((_,i)=>pt(i,r).join()).join(" ")}" fill="none" stroke="#5a3d24" stroke-width="1"/>`;
+  TR.forEach((l,i)=>{const[x,y]=pt(i,12.2);s+=`<line x1="${c}" y1="${c}" x2="${pt(i,10)[0]}" y2="${pt(i,10)[1]}" stroke="#3a2415"/><text x="${x}" y="${y+4}" text-anchor="middle">${l}</text>`});
+  for(const b of series)s+=`<polygon points="${b.t.map((v,i)=>pt(i,v).join()).join(" ")}" fill="${b.color}33" stroke="${b.color}" stroke-width="2"/>`;
   return s+"</svg>";
 }
 const fmtH=h=>h===24?"midnight":h===12?"noon":(h%12)+(h<12?" AM":" PM");
+const AUTO=[["Best overall",b=>b.o.reduce((a,c)=>a+c,0)],["Most sophisticated",b=>b.t[4]],["Best business",b=>b.o[0]],["Best date night",b=>b.o[2]],["Best nightlife",b=>b.o[4]],["Best gym",b=>b.o[5]],["Best beach day",b=>b.o[7]],["Best golf",b=>b.o[12]],["Best everyday",b=>b.o[11]],["Best summer",b=>b.se[1]],["Best winter",b=>b.se[3]],["Freshest",b=>b.t[0]],["Boldest",b=>b.t[9]],["Most seductive",b=>b.t[5]],["Most luxurious",b=>b.t[8]]];
+const drawRadar=()=>$("#radar").innerHTML=radar(B.filter((_,j)=>on.has(j)));
+const heat=v=>`hsl(${28+v*2},${45+v*4}%,${22+v*4.4}%)`;
 
-/* shelf */
-B.forEach((b,i)=>{const n=el(`<button class="b" aria-label="Open ${b.name}">${art(b)}<span class="n">${b.name}</span></button>`);n.onclick=()=>open(i);$("#shelf").append(n)});
+/* build everything for the current owner */
+function render(){B=O.list;
+  $("#roomimg").src=O.room;const amb=$("#amb");
+  amb.style.left=O.smoke[0]+"%";amb.style.bottom=O.smoke[1]+"%";
+  const S=$("#shelves");S.innerHTML="";let i=0;
+  for(const r of O.rows){const row=el(`<div class="shelf" style="left:${r.side}%;right:${r.side}%;bottom:${r.bottom}%;height:${r.h}%"></div>`);
+    for(let k=0;k<r.n&&i<B.length;k++,i++){const idx=i,b=B[i],n=el(`<button class="b" aria-label="Open ${b.name}">${art(b)}<span class="n">${b.label}</span></button>`);n.onclick=()=>open(idx);row.append(n)}
+    S.append(row)}
+  document.querySelectorAll(".oname").forEach(e=>e.textContent=O.name);
+  $("#scorenote").textContent=O.note;$("#scorenote").hidden=!O.note;
+  showAll=false;valet();
+  on=new Set([0,2,3]);const P=$("#pick");P.innerHTML="";
+  B.forEach((b,i)=>{const c=el(`<button class="chip" aria-pressed="${on.has(i)}" style="border-color:${b.color}">${b.short}</button>`);c.onclick=()=>{on.has(i)?on.delete(i):on.add(i);c.setAttribute("aria-pressed",on.has(i));drawRadar()};P.append(c)});
+  drawRadar();
+  $("#tl").innerHTML=B.map(b=>`<div><span>${b.short}</span><div class="track"><i style="left:${(b.hours[0]-6)/18*100}%;width:${(b.hours[1]-b.hours[0])/18*100}%;background:${b.color}"></i></div></div>`).join("");
+  $("#proj").innerHTML=B.map(b=>`<div class="mini wide"><span>${b.short}</span><div class="bar"><i style="width:${b.proj*10}%;background:${b.color}"></i></div><span>${b.proj}</span></div>`).join("");
+  const aw=O===OWN.alec?AWARDS:AUTO.map(([a,f])=>[a,B.reduce((m,b,i)=>f(b)>f(B[m])?i:m,0)]);
+  $("#awards").innerHTML=aw.map(([a,i])=>`<div style="border-left:3px solid ${B[i].color}"><small>${a}</small>${B[i].name}</div>`).join("");
+  $("#heat").style.minWidth=(180+B.length*62)+"px";
+  $("#heat").innerHTML=`<thead><tr><th>Occasion</th>${B.map(b=>`<th>${b.short}</th>`).join("")}</tr></thead><tbody>${OC.map((o,r)=>`<tr><td>${o}</td>${B.map(b=>`<td class="h" style="background:${heat(b.o[r])}">${b.o[r]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
 
 /* doors */
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)};
@@ -277,25 +380,23 @@ const walk=$("#walk"),amb=$("#amb"),L=$("#lobby"),still=matchMedia("(prefers-red
 let entering=0;
 function enter(){clearTimeout(entering);entering=0;$("#app").classList.add("on");L.classList.add("gone");scrollTo(0,0);
   const p=$(".pan");p.scrollLeft=(p.scrollWidth-p.clientWidth)/2;if(!still)amb.play().catch(()=>{})}
-function goAlec(){if(entering)return;if(still||walk.error)return enter();
+function go(key){if(entering)return;O=OWN[key];render();walk.classList.toggle("flip",key==="clint");if(still||walk.error)return enter();
   L.classList.add("playing");walk.currentTime=0;entering=setTimeout(enter,7000);walk.onended=enter;walk.play().catch(enter)}
-function noClint(e){const d=$("#doorClint");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");toast("Clint's cabinet is still being stocked.")}
-$("#doorAlec").onclick=$("#btnAlec").onclick=goAlec;$("#doorClint").onclick=$("#btnClint").onclick=noClint;
+$("#doorAlec").onclick=$("#btnAlec").onclick=()=>go("alec");$("#doorClint").onclick=$("#btnClint").onclick=()=>go("clint");
 $("#back").onclick=()=>{$("#app").classList.remove("on");L.classList.remove("gone","playing");walk.pause();amb.pause();scrollTo(0,0)};
 
 /* detail sheet */
-let cur=0;
 function open(i){cur=(i+B.length)%B.length;const b=B[cur];
   const tags=a=>`<div class="tags">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
   const mini=(k,v)=>`<div class="mini"><span>${k}</span><div class="bar"><i style="width:${v*10}%;background:${b.color}"></i></div><span>${v}</span></div>`;
   $("#card").innerHTML=`<button class="x" id="x" aria-label="Close">×</button>
-  <div class="head">${art(b)}<div><div class="eyebrow">${b.house} · ${b.stock}</div><h2>${b.name}</h2><p>${b.profile}</p><p class="quote">${b.vibe}</p></div></div>
+  <div class="head">${art(b)}<div><div class="eyebrow">${b.house} · ${b.stock}${b.tent?" · edition to confirm":""}</div><h2>${b.name}</h2><p>${b.profile}</p><p class="quote">${b.vibe}</p></div></div>
   <div class="pyr"><div><strong>Top</strong>${tags(b.top)}</div><div><strong>Heart</strong>${tags(b.heart)}</div><div><strong>Base</strong>${tags(b.base)}</div></div>
   <div class="stats"><div><small>Lasts</small><b>${b.lon[0]}–${b.lon[1]} hrs</b></div><div><small>Projection</small><b>${b.projWord}</b></div><div><small>Sprays</small><b style="font-size:16px">${b.sprays}</b></div><div><small>Wear it</small><b style="font-size:16px">${fmtH(b.hours[0])} – ${fmtH(b.hours[1])}</b></div></div>
   <div class="two"><div class="kv">
     <div><h3>Best for</h3><p>${b.occ}</p></div><div><h3>Wear it with</h3><p>${b.wear}</p></div>
-    <div><h3>Seasons · ${b.seasons}</h3>${Object.keys(SEASON).map(k=>mini(k,SEASON[k][cur])).join("")}</div>
-    <div><h3>Time of day</h3>${Object.keys(TOD).map(k=>mini(k,TOD[k][cur])).join("")}</div>
+    <div><h3>Seasons · ${b.seasons}</h3>${SE.map((k,j)=>mini(k,b.se[j])).join("")}</div>
+    <div><h3>Time of day</h3>${TD.map((k,j)=>mini(k,b.td[j])).join("")}</div>
   </div><div>${radar([b])}</div></div>
   <div class="nav"><button class="pill" id="pv">← ${B[(cur+B.length-1)%B.length].short}</button><button class="pill" id="nx">${B[(cur+1)%B.length].short} →</button></div>`;
   $("#sheet").classList.add("on");$("#sheet").scrollTop=0;document.body.style.overflow="hidden";
@@ -305,23 +406,14 @@ $("#sheet").onclick=e=>{if(e.target.id==="sheet")close()};
 addEventListener("keydown",e=>{if(!$("#sheet").classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")open(cur+1);if(e.key==="ArrowLeft")open(cur-1)});
 
 /* valet */
-let tod="Evening";
-Object.keys(OCC).forEach(o=>$("#occ").append(new Option(o,o)));$("#occ").value="Fine dining";
-Object.keys(TOD).forEach(t=>{const c=el(`<button class="chip" aria-pressed="${t===tod}">${t}</button>`);c.onclick=()=>{tod=t;document.querySelectorAll("#tod .chip").forEach(x=>x.setAttribute("aria-pressed",x===c));valet()};$("#tod").append(c)});
-function valet(){const t=+$("#temp").value,ti=t<40?0:t<55?1:t<70?2:t<85?3:t<100?4:5;$("#tv").textContent=t+"°F";
-  const sc=B.map((b,i)=>({b,i,s:OCC[$("#occ").value][i]*.5+TEMP[ti][i]*.3+TOD[tod][i]*.2})).sort((a,b)=>b.s-a.s);
-  $("#rank").innerHTML="";sc.forEach((r,k)=>{const n=el(`<button class="row ${k?"":"win"}"><b>${r.b.name}</b><div class="bar"><i style="width:${r.s*10}%;background:${r.b.color}"></i></div><em>${r.s.toFixed(1)}</em></button>`);n.onclick=()=>open(r.i);$("#rank").append(n)})}
-$("#occ").onchange=valet;$("#temp").oninput=valet;valet();
-
-/* compare */
-const on=new Set([0,2,3]);
-B.forEach((b,i)=>{const c=el(`<button class="chip" aria-pressed="${on.has(i)}" style="border-color:${b.color}">${b.short}</button>`);c.onclick=()=>{on.has(i)?on.delete(i):on.add(i);c.setAttribute("aria-pressed",on.has(i));$("#radar").innerHTML=radar(B.filter((_,j)=>on.has(j)))};$("#pick").append(c)});
-$("#radar").innerHTML=radar(B.filter((_,j)=>on.has(j)));
-$("#tl").innerHTML=B.map(b=>`<div><span>${b.short}</span><div class="track"><i style="left:${(b.hours[0]-6)/18*100}%;width:${(b.hours[1]-b.hours[0])/18*100}%;background:${b.color}"></i></div></div>`).join("");
-$("#proj").innerHTML=B.map(b=>`<div class="mini" style="grid-template-columns:86px 1fr 24px"><span>${b.short}</span><div class="bar"><i style="width:${b.proj*10}%;background:${b.color}"></i></div><span>${b.proj}</span></div>`).join("");
-$("#awards").innerHTML=AWARDS.map(([a,i])=>`<div style="border-left:3px solid ${B[i].color}"><small>${a}</small>${B[i].name}</div>`).join("");
-const heat=v=>`hsl(${28+v*2},${45+v*4}%,${22+v*4.4}%)`;
-$("#heat").innerHTML=`<thead><tr><th>Occasion</th>${B.map(b=>`<th>${b.short}</th>`).join("")}</tr></thead><tbody>${Object.entries(OCC).map(([o,v])=>`<tr><td>${o}</td>${v.map(x=>`<td class="h" style="background:${heat(x)}">${x}</td>`).join("")}</tr>`).join("")}</tbody>`;
+OC.forEach(o=>$("#occ").append(new Option(o,o)));$("#occ").value="Fine dining";
+TD.forEach(t=>{const c=el(`<button class="chip" aria-pressed="${t===tod}">${t}</button>`);c.onclick=()=>{tod=t;document.querySelectorAll("#tod .chip").forEach(x=>x.setAttribute("aria-pressed",x===c));valet()};$("#tod").append(c)});
+function valet(){const t=+$("#temp").value,ti=t<40?0:t<55?1:t<70?2:t<85?3:t<100?4:5,oi=OC.indexOf($("#occ").value),di=TD.indexOf(tod);$("#tv").textContent=t+"°F";
+  const sc=B.map((b,i)=>({b,i,s:b.o[oi]*.5+b.tp[ti]*.3+b.td[di]*.2})).sort((a,b)=>b.s-a.s),R=$("#rank");R.innerHTML="";
+  (showAll?sc:sc.slice(0,6)).forEach((r,k)=>{const n=el(`<button class="row ${k?"":"win"}"><b>${r.b.name}</b><div class="bar"><i style="width:${r.s*10}%;background:${r.b.color}"></i></div><em>${r.s.toFixed(1)}</em></button>`);n.onclick=()=>open(r.i);R.append(n)});
+  if(sc.length>6){const m=el(`<button class="pill" style="justify-self:start">${showAll?"Show top 6":"Show all "+sc.length}</button>`);m.onclick=()=>{showAll=!showAll;valet()};R.append(m)}}
+$("#occ").onchange=valet;$("#temp").oninput=valet;
+render();
 </script>
 </body>
 </html>
